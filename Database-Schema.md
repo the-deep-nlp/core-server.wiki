@@ -30,23 +30,22 @@ erDiagram
         int lead_id
         int project_id
         int af_id
-        arr original_af_tags
-        arr nlp_af_tags
+        json original_af_tags
+        json nlp_af_tags
     
         string original_lang
         string excerpt_en
         string excerpt_es
         string excerpt_fr
         string excerpt_pt
-        string model_version
 
         datetime craeted_at
         int created_by
     }
     Mapping {
         int af_id
-        arr original_af_tags
-        arr nlp_tags
+        json original_af_tags
+        json nlp_tags
         bool mapped_manually
         datetime created_at
         int created_by
@@ -56,14 +55,14 @@ erDiagram
         int af_id
         int project_id
         string model_version
-        arr preds_en_original_af
-        arr preds_es_original_af
-        arr preds_fr_original_af
-        arr preds_pt_original_af
-        arr preds_en_nlp_af
-        arr preds_es_nlp_af
-        arr preds_fr_nlp_af
-        arr prds_pt_nlp_af
+        json preds_en_original_af
+        json preds_es_original_af
+        json preds_fr_original_af
+        json preds_pt_original_af
+        json preds_en_nlp_af
+        json preds_es_nlp_af
+        json preds_fr_nlp_af
+        json prds_pt_nlp_af
         datetime created_at
     }
 
