@@ -2,17 +2,20 @@
 erDiagram
     Leads {
         int lead_id
+        int original_lead_id
+        int af_mapping FK
         string full_text
         int project_id
         int authoring_org_id FK
         int publishing_org_id FK
         int confidentiality
         string source_url
-        datetime imported_at
-        int imported_by
+        datetime created_at
+        int created_by
     }
     Organizations {
         int org_id
+        int original_org_id
         string org_name
         string org_short_name
         string org_long_name
@@ -21,15 +24,15 @@ erDiagram
     }
     Projects {
         int project_id
+        int original_project_id
         string location
         string description
         int af_id FK
     }
     Entries {
         int entry_id
+        int original_entry_id
         int lead_id
-        int project_id
-        int af_id
         json original_af_tags
         json nlp_af_tags
     
@@ -42,13 +45,23 @@ erDiagram
         datetime craeted_at
         int created_by
     }
-    Mapping {
+    AFMapping {
         int af_id
+        string af_name
+        int original_af_id
         json original_af_tags
         json nlp_tags
-        bool mapped_manually
+        bool is_mapped_manually
         datetime created_at
         int created_by
+    }
+    ClassificationModel {
+        int model_id
+        string name
+        string version
+        string url
+        string description
+        json extra_info
     }
     Classification_Predictions {
         int entry_id
@@ -68,7 +81,8 @@ erDiagram
 
     Organizations ||--|{ Leads : ""
     Projects ||--|{ Leads : ""
-    Mapping ||--|{ Leads: ""
+    AFMapping ||--|{ Leads: ""
     Leads ||--|{ Entries: ""
     Entries ||--|{ Classification_Predictions :  ""
+    ClassificationModel ||--|{ Classification_Predictions : ""
 ```
