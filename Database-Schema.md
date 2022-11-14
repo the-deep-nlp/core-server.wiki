@@ -1,5 +1,21 @@
 ```mermaid
 erDiagram
+    DeepDataFetchTracker {
+        int last_fetched_lead_id
+        datetime last_fetched_lead_created
+        int last_fetched_af_id
+        datetime last_fetched_af_created
+        int last_fetched_org_id
+        datetime last_fetched_org_created
+        int last_fetched_entry_id
+        datetime last_fetched_entry_created
+    }
+    ToFetchProject {
+        int original_project_id
+        bool is_fetched
+        datetime created_at
+        int created_by
+    }
     Leads {
         int lead_id
         int original_lead_id
@@ -24,6 +40,7 @@ erDiagram
     }
     Projects {
         int project_id
+        int to_fetch_project_id FK
         int original_project_id
         string location
         string description
@@ -85,4 +102,5 @@ erDiagram
     Leads ||--|{ Entries: ""
     Entries ||--|{ Classification_Predictions :  ""
     ClassificationModel ||--|{ Classification_Predictions : ""
+    Projects ||--|| ToFetchProject : "is"
 ```
