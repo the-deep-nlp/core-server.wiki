@@ -80,27 +80,11 @@ erDiagram
         string description
         json extra_info
     }
-    Classification_Predictions {
-        int entry_id
-        int af_id
-        int project_id
-        string model_version
-        json preds_en_original_af
-        json preds_es_original_af
-        json preds_fr_original_af
-        json preds_pt_original_af
-        json preds_en_nlp_af
-        json preds_es_nlp_af
-        json preds_fr_nlp_af
-        json prds_pt_nlp_af
-        datetime created_at
-    }
+    
 
     Organizations ||--|{ Leads : ""
     Projects ||--|{ Leads : ""
     AFMapping ||--|{ Leads: ""
     Leads ||--|{ Entries: ""
-    Entries ||--|{ Classification_Predictions :  ""
-    ClassificationModel ||--|{ Classification_Predictions : ""
     Projects ||--|| ToFetchProject : "is"
 ```
